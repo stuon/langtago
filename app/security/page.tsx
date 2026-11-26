@@ -93,7 +93,7 @@ export default function SecurityPage() {
       description:
         "EvidenceLog declares only the minimum necessary Atlassian Forge permission scopes required to inspect change artifacts and update certified issue properties.",
       details: [
-        "Scopes: read:jira-work, write:jira-work, read:jira-user, read:issue-details:jira, storage:app",
+        "Scopes: read:jira-work, write:jira-work, read:jira-user, read:issue-details:jira, read:servicedesk-request, storage:app",
         "Zero administrative project manipulation permissions",
         "Auditable via standard Atlassian Cloud Connected Apps administration",
       ],
