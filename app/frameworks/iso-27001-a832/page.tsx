@@ -309,7 +309,7 @@ export default function Iso27001A832FrameworkPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+              <div id="testing" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-[#111013] text-[#dbf1c3] flex items-center justify-center">
                   <TestTube2 className="h-5 w-5" />
                 </div>

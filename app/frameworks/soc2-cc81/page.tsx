@@ -277,7 +277,7 @@ export default function Soc2Cc81FrameworkPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+              <div id="segregation-of-duties" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-[#111013] text-[#dbf1c3] flex items-center justify-center">
                   <Users className="h-5 w-5" />
                 </div>
@@ -301,7 +301,7 @@ export default function Soc2Cc81FrameworkPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+              <div id="security-scanning" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
                 <div className="h-10 w-10 rounded-xl bg-[#111013] text-[#dbf1c3] flex items-center justify-center">
                   <Bug className="h-5 w-5" />
                 </div>
