@@ -51,7 +51,7 @@ export default function SecurityPage() {
       details: [
         "Encrypted at rest using AES-256 managed by Atlassian Cloud HSMs",
         "Encrypted in transit with TLS 1.3 across internal Atlassian VPCs",
-        "Multi-version immutable history retained up to 10 audited snapshots",
+        "Multi-version immutable history retained up to 100 audited snapshots",
       ],
     },
     {

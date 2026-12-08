@@ -422,10 +422,13 @@
           return;
         }
 
-        // Clone and remove evidenceFingerprint and ephemeral generatedAt to calculate canonical hash
+        // Clone and remove evidenceFingerprint, ephemeral generatedAt, and issue.updatedAt to calculate canonical hash
         const clone = JSON.parse(JSON.stringify(parsed));
         delete clone.evidenceFingerprint;
         delete clone.generatedAt;
+        if (clone.issue && typeof clone.issue === 'object' && !Array.isArray(clone.issue)) {
+          delete clone.issue.updatedAt;
+        }
         const canonicalString = JSON.stringify(clone);
         const computedHash = await sha256Hex(canonicalString);
 
