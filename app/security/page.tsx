@@ -47,11 +47,11 @@ export default function SecurityPage() {
       icon: Database,
       title: "Encrypted In-Tenant Atlassian KVS Storage",
       description:
-        "All compliance snapshots, fingerprints, and audit histories are persisted exclusively in your Atlassian Cloud instance via Atlassian Key-Value Storage (@forge/kvs).",
+        "All compliance snapshots, gatekeeper logs, policy audit trails, and indexed issue entity properties are persisted exclusively inside your Atlassian Cloud instance via @forge/kvs.",
       details: [
         "Encrypted at rest using AES-256 managed by Atlassian Cloud HSMs",
         "Encrypted in transit with TLS 1.3 across internal Atlassian VPCs",
-        "Multi-version immutable history retained up to 100 audited snapshots",
+        "Immutable KVS history (up to 100 snapshots, 100 gate logs, 50 policy audits)",
       ],
     },
     {
@@ -91,11 +91,11 @@ export default function SecurityPage() {
       icon: FileCheck2,
       title: "Least Privilege Atlassian Forge Scopes",
       description:
-        "EvidenceLog declares only the minimum necessary Atlassian Forge permission scopes required to inspect change artifacts and update certified issue properties.",
+        "EvidenceLog declares only the six minimum Atlassian Forge scopes required for change verification, JQL entity indexing, user-attributed remediation, and tenant KVS storage.",
       details: [
         "Scopes: read:jira-work, write:jira-work, read:jira-user, read:issue-details:jira, read:servicedesk-request, storage:app",
-        "Zero administrative project manipulation permissions",
-        "Auditable via standard Atlassian Cloud Connected Apps administration",
+        "Zero external:fetch, zero admin:*, and zero wildcard (*) permissions",
+        "Context-bound resolver RBAC via Jira mypermissions before every call",
       ],
     },
   ];
@@ -276,6 +276,72 @@ export default function SecurityPage() {
                   <span>Review Cryptographic Math Spec</span>
                 </a>
               </div>
+            </div>
+          </div>
+
+          {/* Least-Privilege OAuth Scope Matrix */}
+          <div className="mb-20 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs">
+            <div className="max-w-3xl mb-6">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#15803d] font-heading mb-2">
+                DECLARATIVE PERMISSION AUDIT
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#111013] font-heading">
+                1:1 Atlassian Forge OAuth Scope Matrix
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5c728e] mt-2 leading-relaxed">
+                Every scope declared in our Forge app manifest maps strictly to a documented compliance verification or tenant storage capability, with zero external egress permissions.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-[#111013]">
+                    <th className="py-3 pr-4 font-bold">Declared Scope</th>
+                    <th className="py-3 pr-4 font-bold">Access</th>
+                    <th className="py-3 pr-4 font-bold">Functional Purpose</th>
+                    <th className="py-3 font-bold">Least-Privilege Guardrail</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-[#5c728e]">
+                  <tr>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#111013] font-semibold">read:jira-work</td>
+                    <td className="py-3 pr-4">Read</td>
+                    <td className="py-3 pr-4">Reads issue fields, comments, workflow statuses, JQL project queries, and caller permissions.</td>
+                    <td className="py-3">Cannot modify Jira workflows, schemes, or delete issues.</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#111013] font-semibold">write:jira-work</td>
+                    <td className="py-3 pr-4">Write</td>
+                    <td className="py-3 pr-4">Syncs the <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">evidencelog_compliance</code> entity property and posts user-attributed remediation comments via <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">api.asUser()</code>.</td>
+                    <td className="py-3">Self-attestation label actions are rejected server-side; no project admin writes.</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#111013] font-semibold">read:jira-user</td>
+                    <td className="py-3 pr-4">Read</td>
+                    <td className="py-3 pr-4">Resolves user identities for Segregation of Duties (Author != Approver), QA attribution, and certifier logs.</td>
+                    <td className="py-3">Cannot create, edit, or delete Jira user accounts or groups.</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#111013] font-semibold">read:issue-details:jira</td>
+                    <td className="py-3 pr-4">Read</td>
+                    <td className="py-3 pr-4">Reads paginated issue changelogs and remote VCS / CI links (GitHub, GitLab, Bitbucket, Azure DevOps).</td>
+                    <td className="py-3">Read-only provenance inspection; cannot mutate remote links.</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#111013] font-semibold">read:servicedesk-request</td>
+                    <td className="py-3 pr-4">Read</td>
+                    <td className="py-3 pr-4">Reads Jira Service Management (JSM) CAB approval decisions for change control verification.</td>
+                    <td className="py-3">Non-fatal on Jira Software issues; cannot approve or alter JSM requests.</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-mono text-xs text-[#111013] font-semibold">storage:app</td>
+                    <td className="py-3 pr-4">Tenant KVS</td>
+                    <td className="py-3 pr-4">Persists snapshots, version history, gatekeeper logs, project policies, and weekly digests in <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">@forge/kvs</code>.</td>
+                    <td className="py-3">Strict per-tenant, per-app namespace isolation managed by Atlassian Forge.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
