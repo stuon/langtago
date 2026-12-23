@@ -1,5 +1,7 @@
 # Host-Read Podcast Ad Script: Continuous Vanta & Drata Compliance for Jira
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Target Shows**: Developer & Infosec Podcasts (*Syntax.fm*, *The Changelog*, *Darknet Diaries*, *Software Engineering Daily*, *Security Now*).  
 **Target Listener**: VPs of Engineering, CISOs, Staff Engineers, Tech Leads preparing for SOC 2 Type II or ISO 27001 audits.  
 **Tone**: Casual, authoritative, developer-respecting, zero jargon.  

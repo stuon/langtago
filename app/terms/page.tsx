@@ -5,7 +5,7 @@ import { FileText, AlertCircle, ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const metadata = {
   title: "Terms of Service | Langtago & EvidenceLog for Jira",
-  description: "Commercial and licensing terms of service for Langtago and EvidenceLog for Jira via the Atlassian Marketplace.",
+  description: "Terms of service for Langtago and EvidenceLog for Jira.",
 };
 
 export default function TermsPage() {
@@ -28,13 +28,13 @@ export default function TermsPage() {
           <div className="space-y-4 border-b border-slate-100 pb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dbf1c3]/70 border border-[#b8e29a] text-[#15803d] font-bold text-xs uppercase tracking-wider font-heading">
               <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
-              <span>Commercial Agreement</span>
+              <span>Terms</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#111013] font-heading leading-tight">
               Terms of Service
             </h1>
             <p className="text-xs text-[#5c728e] font-mono">
-              Last Updated: October 18, 2026 &bull; Version 2.0 (Atlassian Marketplace Commercial)
+              Last updated: December 23, 2026
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export default function TermsPage() {
                 <h2 className="text-base font-bold text-[#111013] font-heading">Agreement Overview</h2>
                 <p className="text-xs sm:text-sm text-[#5c728e] leading-relaxed">
                   These Terms of Service (&quot;Terms&quot;) govern your access to and use of <strong className="text-[#111013]">EvidenceLog for Jira</strong> and services provided by Langtago (&quot;Langtago&quot;).
-                  By installing EvidenceLog from the Atlassian Marketplace, using our site, or subscribing to our software, you agree to be bound by these Terms and the Atlassian Customer Agreement.
+                  By using our site or installing the app, you agree to these Terms. EvidenceLog is not on the Atlassian Marketplace yet, so the subscription terms below describe what we plan.
                 </p>
               </div>
             </div>
@@ -63,12 +63,12 @@ export default function TermsPage() {
                 <span>Subscription, Billing &amp; Marketplace Licensing</span>
               </h3>
               <p>
-                EvidenceLog for Jira is licensed on a subscription basis through the <strong className="text-[#111013]">Atlassian Marketplace</strong>. Subscriptions are billed directly through your Atlassian Cloud invoicing agreement:
+                We plan to license EvidenceLog for Jira by subscription through the <strong className="text-[#111013]">Atlassian Marketplace</strong>. Atlassian would handle billing:
               </p>
               <ul className="space-y-2 pl-4 list-disc text-[#5c728e]">
-                <li><strong className="text-[#111013]">Free Developer Tier:</strong> Fully functional for teams up to 10 users with single-issue certification, SHA-256 fingerprinting, and offline verification.</li>
-                <li><strong className="text-[#111013]">Standard &amp; Enterprise Tiers:</strong> Includes project-level Audit Hub, 1-Click Batch Certification, Preventive Workflow Gatekeepers, Release Merkle root proofs, and custom compliance policy configuration.</li>
-                <li><strong className="text-[#111013]">Billing Terms:</strong> Handled by Atlassian Pty Ltd pursuant to the Atlassian Marketplace Terms of Use. Renewal, payment terms, and cancellation align directly with your Jira Cloud subscription.</li>
+                <li><strong className="text-[#111013]">Planned free plan:</strong> For up to 10 Jira Cloud users.</li>
+                <li><strong className="text-[#111013]">Planned paid plan:</strong> A price per user above 10 users, with the same features.</li>
+                <li><strong className="text-[#111013]">Billing Terms:</strong> Atlassian&apos;s Marketplace terms would apply to payment, renewal and cancellation.</li>
               </ul>
             </section>
 
@@ -82,7 +82,7 @@ export default function TermsPage() {
                 <strong className="text-[#111013]">You retain 100% full, exclusive ownership of all your Jira issues, code repository links, reviewer identities, and cryptographic evidence artifacts.</strong>
               </p>
               <p>
-                Because EvidenceLog runs purely within your Atlassian Forge sandbox, all generated SHA-256 snapshots, Merkle tree trees, and compliance histories are stored encrypted within your Jira tenant. Langtago claims no ownership, title, or intellectual property rights over any compliance artifact generated from your SDLC.
+                Snapshots and histories are stored in Atlassian Forge storage. Langtago claims no ownership, title, or intellectual property rights over any compliance artifact generated from your SDLC.
               </p>
             </section>
 
@@ -93,7 +93,7 @@ export default function TermsPage() {
                 <span>Langtago Intellectual Property</span>
               </h3>
               <p>
-                Langtago retains all intellectual property rights, trademarks, patents, and copyrights in the EvidenceLog software, verification algorithms, user interface components, and Forge backend code. You may not reverse engineer, decompile, or redistribute the proprietary software outside your licensed Atlassian organization.
+                Langtago retains its intellectual property rights, including copyright, in the EvidenceLog software, verification algorithms, user interface components, and Forge backend code. You may not reverse engineer, decompile, or redistribute the proprietary software outside your licensed Atlassian organization.
               </p>
             </section>
 
@@ -109,7 +109,7 @@ export default function TermsPage() {
                   <span>Important Compliance Advisory</span>
                 </div>
                 <p className="text-xs text-amber-800 leading-relaxed">
-                  EvidenceLog for Jira provides automated evidence collection, tamper-evident verification, and crosswalk analysis mapped against AICPA SOC 2 Type II, ISO/IEC 27001, HIPAA, and FedRAMP standards.
+                  EvidenceLog for Jira checks Jira issues for change-management evidence and saves hashed records. Any mapping to SOC 2, ISO/IEC 27001 or other frameworks is our own and has not been reviewed by the bodies that publish them. EvidenceLog does not make you compliant.
                   <strong className="text-amber-950"> EvidenceLog does not provide formal legal advice or substitute for the independent opinion of an accredited Certified Public Accountant (CPA) or licensed ISO certification body.</strong>
                   Final audit certifications remain solely at the discretion of your independent external audit firm.
                 </p>
@@ -120,13 +120,13 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h3 className="text-lg font-bold text-[#111013] font-heading flex items-center gap-2">
                 <span className="text-[#15803d] font-mono text-base">5.</span>
-                <span>Availability, Support &amp; SLAs</span>
+                <span>Availability and Support</span>
               </h3>
               <p>
-                EvidenceLog for Jira executes natively on the Atlassian Forge serverless infrastructure. Application availability and runtime reliability are backed by the Atlassian Cloud SLA.
+                EvidenceLog for Jira runs on Atlassian Forge. We do not offer an uptime guarantee.
               </p>
               <p>
-                Customer support for EvidenceLog is provided by Langtago via email at <a href="mailto:support@langtago.com" className="text-[#15803d] hover:underline font-medium">support@langtago.com</a>. Standard commercial support tickets receive responses within 1 business day; Enterprise customers receive priority 4-hour SLA responses.
+                Customer support for EvidenceLog is provided by Langtago via email at <a href="mailto:support@langtago.com" className="text-[#15803d] hover:underline font-medium">support@langtago.com</a>. We do not guarantee a response time.
               </p>
             </section>
 
@@ -159,7 +159,7 @@ export default function TermsPage() {
                 <span>Contact Details</span>
               </h3>
               <p>
-                If you have questions regarding these Terms of Service or enterprise commercial licensing, please reach out:
+                If you have questions regarding these Terms of Service please contact us:
               </p>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs space-y-1 text-slate-700">
                 <div>Support Email: <a href="mailto:support@langtago.com" className="text-[#15803d] hover:underline">support@langtago.com</a></div>

@@ -13,27 +13,25 @@ export default function Footer() {
             {/* Left/Middle Content (8 cols) */}
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-block rounded-md bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#dbf1c3] font-heading">
-                ATLASSIAN FORGE CLOUD NATIVE
+                BUILT ON ATLASSIAN FORGE
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-bold font-heading text-white leading-tight">
-                Zero external databases. Zero code egress. Zero vendor security headaches.
+                See exactly what the app checks, and what it does not.
               </h2>
 
               <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
-                EvidenceLog runs 100% inside your Atlassian Cloud tenant on isolated Forge microVMs. We operate zero external databases, retain no customer code, and enforce strict zero network data egress. Free for squads up to 10 users.
+                EvidenceLog runs on Atlassian Forge. We operate no servers or databases for it, and the app has no permission to send data outside Atlassian. It is not on the Atlassian Marketplace yet.
               </p>
             </div>
 
             {/* Right Action Button (4 cols) */}
             <div className="lg:col-span-4 flex lg:justify-end">
               <a
-                href="https://marketplace.atlassian.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="inline-flex items-center justify-center gap-2 py-4 px-7 rounded-xl bg-[#dbf1c3] hover:bg-white text-[#111013] text-sm font-bold shadow-lg transition-all cursor-pointer"
               >
-                <span>Install Free on Marketplace</span>
+                <span>Read the Documentation</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
@@ -60,13 +58,13 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs sm:text-sm text-[#5c728e] leading-relaxed max-w-sm">
-              Continuous SOC 2 &amp; ISO 27001 change evidence automation, sealed natively inside Atlassian Jira Cloud with zero external data egress.
+              Change-management evidence, checked and stored in Jira Cloud.
             </p>
 
             <div className="pt-1">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-[#111013]">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span>Atlassian Forge Cloud Native</span>
+                <span>Built on Atlassian Forge</span>
               </span>
             </div>
           </div>
@@ -79,7 +77,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs text-[#5c728e]">
               <li>
                 <Link href="/docs" className="hover:text-[#111013] transition-colors font-medium text-[#111013]">
-                  Product Documentation Hub
+                  Product Documentation
                 </Link>
               </li>
               <li>
@@ -92,17 +90,17 @@ export default function Footer() {
                   href="/compare/manual-screenshots-vs-evidencelog"
                   className="hover:text-[#111013] transition-colors"
                 >
-                  Manual vs. Automated Comparison
+                  Screenshots vs. EvidenceLog
                 </Link>
               </li>
               <li>
                 <Link href="/#how-it-works" className="hover:text-[#111013] transition-colors">
-                  How It Works (5 Pillars)
+                  How It Works
                 </Link>
               </li>
               <li>
                 <Link href="/#features" className="hover:text-[#111013] transition-colors">
-                  Preventive Gatekeeper &amp; Audit Hub
+                  Features
                 </Link>
               </li>
               <li>
@@ -112,7 +110,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-[#111013] transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Production User Guide</span>
+                  <span>User Guide</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
@@ -123,7 +121,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-[#111013] transition-colors inline-flex items-center gap-1"
                 >
-                  <span>Zero-Trust Offline Verifier</span>
+                  <span>Offline Verifier</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
@@ -138,24 +136,13 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/#pricing" className="hover:text-[#111013] transition-colors">
-                  Transparent Pricing
+                  Planned Pricing
                 </Link>
               </li>
               <li>
                 <Link href="/faq" className="hover:text-[#111013] transition-colors">
                   Frequently Asked Questions (FAQ)
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="https://marketplace.atlassian.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#111013] transition-colors"
-                >
-                  <span>Atlassian Marketplace</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </li>
             </ul>
           </div>
@@ -187,7 +174,7 @@ export default function Footer() {
                   href="/frameworks/apra-cps-234"
                   className="hover:text-[#111013] transition-colors"
                 >
-                  APRA CPS 234 Guide (AU)
+                  APRA CPS 234 Notes (AU)
                 </Link>
               </li>
               <li>
@@ -195,7 +182,7 @@ export default function Footer() {
                   href="/frameworks/dora-compliance"
                   className="hover:text-[#111013] transition-colors"
                 >
-                  DORA &amp; UK FCA Guide (EU/UK)
+                  DORA Notes (EU)
                 </Link>
               </li>
               <li>
@@ -203,12 +190,12 @@ export default function Footer() {
                   href="/integrations/vanta-drata"
                   className="hover:text-[#111013] transition-colors"
                 >
-                  Vanta &amp; Drata Ingestion
+                  Vanta &amp; Drata Exports
                 </Link>
               </li>
               <li>
                 <Link href="/security" className="hover:text-[#111013] transition-colors">
-                  Zero Data Egress Guarantee
+                  Security and Data
                 </Link>
               </li>
             </ul>
@@ -246,7 +233,7 @@ export default function Footer() {
 
         {/* Copyright Bar */}
         <div className="border-t border-slate-100 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#5c728e] gap-4">
-          <p>© {new Date().getFullYear()} Langtago Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Langtago. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-[#111013] transition-colors">
               Privacy

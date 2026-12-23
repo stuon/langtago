@@ -1,5 +1,7 @@
 # Audio & Podcast Ad Copy: Stop Paying the "SOC 2 Screenshot Tax"
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Host Read Format**: 30-second and 60-second audio ad spots.  
 **Target Shows**: Syntax.fm, Changelog, Software Engineering Daily, Oxide and Friends, Dev Interrupted.  
 **Product**: EvidenceLog for Jira Cloud by Langtago.  

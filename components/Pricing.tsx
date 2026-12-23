@@ -13,51 +13,30 @@ export default function Pricing({ onOpenAuditModal }: PricingProps = {}) {
 
   const tiers = [
     {
-      name: "Free Plan",
-      subtitle: "Perfect for testing & squads up to 10 users",
+      name: "Free",
+      subtitle: "Planned for up to 10 Jira Cloud users",
       priceMonthly: "$0",
       priceAnnual: "$0",
-      period: "Free up to 10 users",
-      cta: "Install Free on Jira",
+      period: "up to 10 users",
+      cta: "Read the Documentation",
       features: [
-        "Up to 10 Jira Cloud users",
-        "Atlassian Forge native execution",
-        "Automated PR review verification",
-        "SHA-256 cryptographic seal",
-        "Standard CSV workpaper export",
+        "Five evidence checks on each issue",
+        "Workflow gatekeeper",
+        "Hashed snapshots and version history",
+        "Markdown, CSV and JSON to copy",
       ],
       isPopular: false,
     },
     {
-      name: "Pro Growth",
-      subtitle: "Continuous SOC 2 & ISO 27001 automation",
+      name: "Paid",
+      subtitle: "Planned for more than 10 Jira Cloud users",
       priceMonthly: "$3.50",
       priceAnnual: "$2.50",
       period: "/ user / month",
-      cta: "Start 30-Day Free Trial",
+      cta: "Read the Documentation",
       features: [
-        "Unlimited Jira users & projects",
-        "Separation of duties automatic check",
-        "1-Click SOC 2 & ISO 27001 Auditor Pack",
-        "Vanta, Drata & Secureframe sync",
-        "GitHub, GitLab & Bitbucket support",
-        "Priority developer support",
-      ],
-      isPopular: true,
-    },
-    {
-      name: "Enterprise",
-      subtitle: "For multi-instance Jira & custom GRC SLAs",
-      priceMonthly: "Custom",
-      priceAnnual: "Custom",
-      period: "Billed annually",
-      cta: "Contact Enterprise Sales",
-      features: [
-        "Multi-instance Jira Cloud aggregation",
-        "Custom compliance control mapping",
-        "Dedicated compliance architect review",
-        "Vendor security assessment support",
-        "99.9% uptime SLA & dedicated channel",
+        "The same features as the free plan",
+        "Email support at support@langtago.com",
       ],
       isPopular: false,
     },
@@ -69,13 +48,13 @@ export default function Pricing({ onOpenAuditModal }: PricingProps = {}) {
         {/* Contis-inspired Section Heading */}
         <div className="tf__common_heading mb-14 max-w-2xl mx-auto">
           <h6 className="text-[#15803d] font-bold text-xs sm:text-sm tracking-widest uppercase mb-2 font-heading">
-            PRICING
+            PLANNED PRICING
           </h6>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111013] font-heading leading-tight">
-            Simple, transparent pricing for every team
+            What we plan to charge
           </h2>
           <p className="text-sm sm:text-base text-[#5c728e] mt-3">
-            Billed conveniently through your standard Atlassian Cloud invoice. No separate credit card required.
+            EvidenceLog is not on sale yet. These are the prices we plan to list on the Atlassian Marketplace, and they may change before launch. Billing would be through Atlassian.
           </p>
 
           {/* Monthly / Annual Toggle */}
@@ -113,8 +92,8 @@ export default function Pricing({ onOpenAuditModal }: PricingProps = {}) {
           </div>
         </div>
 
-        {/* 3 Pricing Cards (Contis tf__single_pricing style) */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        {/* Pricing Cards (Contis tf__single_pricing style) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto">
           {tiers.map((tier, idx) => {
             const price = annualBilling ? tier.priceAnnual : tier.priceMonthly;
             return (
@@ -126,11 +105,6 @@ export default function Pricing({ onOpenAuditModal }: PricingProps = {}) {
                     : "border-slate-200 bg-white hover:border-[#111013] shadow-sm"
                 }`}
               >
-                {tier.isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#15803d] px-3.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider shadow-sm">
-                    Most Popular
-                  </div>
-                )}
 
                 <div>
                   <h4 className="text-xl font-bold text-[#111013] font-heading mb-1">
@@ -146,9 +120,7 @@ export default function Pricing({ onOpenAuditModal }: PricingProps = {}) {
                   </div>
 
                   <a
-                    href="https://marketplace.atlassian.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/docs"
                     className={`w-full text-center py-3 px-4 rounded-xl font-semibold text-xs transition-all inline-flex items-center justify-center gap-2 mb-8 ${
                       tier.isPopular
                         ? "bg-[#111013] text-white hover:bg-[#15803d]"
@@ -161,7 +133,7 @@ export default function Pricing({ onOpenAuditModal }: PricingProps = {}) {
 
                   <div className="border-t border-slate-100 pt-6">
                     <div className="text-[11px] font-bold text-[#111013] uppercase tracking-wider mb-3">
-                      Included Features:
+                      Planned to include:
                     </div>
                     <ul className="space-y-2.5">
                       {tier.features.map((feature, fIdx) => (

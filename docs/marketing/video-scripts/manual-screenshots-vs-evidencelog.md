@@ -1,5 +1,7 @@
 # Video Script: The 2 AM Audit Screenshot Panic vs. EvidenceLog (45 Seconds)
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Target Audience**: Engineering Managers, Lead Developers, VP of Engineering, SOC 2 / ISO 27001 Compliance Leads.  
 **Format**: 45-Second Fast-Paced Video (Optimized for LinkedIn Video, YouTube Shorts, X / Twitter, and Product Landing Pages).  
 **Aspect Ratio**: 9:16 Vertical crop + 16:9 Landscape master.  

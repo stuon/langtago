@@ -5,7 +5,7 @@ import { ArrowLeft, BookOpen, ShieldCheck, ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "404 - Page Not Found | EvidenceLog by Langtago",
-  description: "The requested page could not be found. Explore EvidenceLog documentation, compliance guides, or return to home.",
+  description: "The requested page could not be found. Explore EvidenceLog documentation, guides, or return to home.",
 };
 
 export default function NotFound() {
@@ -55,7 +55,7 @@ export default function NotFound() {
               <span>SOC 2 CC8.1 Guide</span>
               <ArrowRight className="h-3 w-3" />
             </div>
-            <p className="text-[11px] text-[#5c728e] mt-1">Change control automation blueprints</p>
+            <p className="text-[11px] text-[#5c728e] mt-1">How the checks relate to CC8.1</p>
           </Link>
 
           <Link
@@ -66,7 +66,7 @@ export default function NotFound() {
               <span>Security Architecture</span>
               <ArrowRight className="h-3 w-3" />
             </div>
-            <p className="text-[11px] text-[#5c728e] mt-1">Zero-egress Atlassian Forge isolation</p>
+            <p className="text-[11px] text-[#5c728e] mt-1">Where the app runs and stores data</p>
           </Link>
 
           <Link
@@ -74,10 +74,10 @@ export default function NotFound() {
             className="p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50/50 transition-all group"
           >
             <div className="text-xs font-bold text-[#111013] group-hover:text-[#15803d] flex items-center justify-between">
-              <span>Auditor FAQ Hub</span>
+              <span>FAQ</span>
               <ArrowRight className="h-3 w-3" />
             </div>
-            <p className="text-[11px] text-[#5c728e] mt-1">Answers to common audit questions</p>
+            <p className="text-[11px] text-[#5c728e] mt-1">Answers to common questions</p>
           </Link>
         </div>
       </main>

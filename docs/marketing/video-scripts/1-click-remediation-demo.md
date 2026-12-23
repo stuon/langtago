@@ -1,5 +1,7 @@
 # Video Walkthrough Script: 60-Second 1-Click Developer Remediation
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Target Audience**: Engineering Managers, Lead Developers, DevOps Engineers, and SOC 2 Compliance Leads.  
 **Format**: Loom / Crisp Screen Recording with Picture-in-Picture talking head.  
 **Tone**: Technical, empathetic, fast-paced, enterprise-grade.  

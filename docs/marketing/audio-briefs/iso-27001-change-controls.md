@@ -1,5 +1,7 @@
 # Audio & Podcast Ad Brief: The ISO 27001:2022 Change Control Reality
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Campaign Objective**: Drive direct Atlassian Marketplace installs of EvidenceLog from engineering leaders and CISOs preparing for ISO/IEC 27001:2022 Stage 1 / Stage 2 audits.  
 **Placements**: Host-read sponsorships on top engineering podcasts (The Changelog, Software Engineering Daily, Oxide and Friends, DevSecOps Talks).  
 **Tone**: Technical peer-to-peer, frank, high-credibility, problem-aware.  

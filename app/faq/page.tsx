@@ -20,15 +20,15 @@ interface FAQItem {
   category: "security" | "workflow" | "frameworks" | "grc" | "billing";
   categoryLabel: string;
   q: string;
-  plainAnswer: string;
-  a: React.ReactNode;
+  answer: string;
+  link?: { href: string; label: string };
 }
 
 export default function FAQPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    "branch-protection": true,
+    "availability": true,
     "data-residency": true,
   });
 
@@ -40,307 +40,159 @@ export default function FAQPage() {
   };
 
   const faqs: FAQItem[] = [
-    // Category 1: Security & Architecture
+    {
+      id: "availability",
+      category: "billing",
+      categoryLabel: "Availability & Pricing",
+      q: "Can I install EvidenceLog today?",
+      answer:
+        "No. It is not on the Atlassian Marketplace yet. The app is built and tested, and the documentation describes what the current build does.",
+      link: { href: "/docs", label: "Read the documentation" },
+    },
     {
       id: "data-residency",
       category: "security",
-      categoryLabel: "Security & Architecture",
-      q: "Does EvidenceLog send or store our source code or tickets outside Jira?",
-      plainAnswer: "No. EvidenceLog is built 100% natively on Atlassian Forge. All compute executes strictly within Atlassian's isolated microVMs, and all cryptographic evidence records persist inside your Atlassian Cloud tenant's encrypted Key-Value Storage (@forge/kvs). We operate zero external databases, retain zero customer source code, and enforce strict zero network data egress.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            <strong>No.</strong> EvidenceLog is built 100% natively on Atlassian Forge. All compute executes strictly within Atlassian&apos;s isolated microVMs, and all cryptographic evidence records persist inside your Atlassian Cloud tenant&apos;s encrypted Key-Value Storage (<code className="text-xs bg-slate-100 px-1 py-0.5 rounded font-mono">@forge/kvs</code>).
-          </p>
-          <p>
-            We operate zero external databases, retain zero customer source code, and enforce strict zero network data egress. Your data never leaves Atlassian Cloud.{" "}
-            <Link href="/security" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Read our complete Enterprise Security Architecture</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      categoryLabel: "Security & Data",
+      q: "Does EvidenceLog send our code or tickets outside Atlassian?",
+      answer:
+        "No. It runs on Atlassian Forge and has no permission to call services outside Atlassian. It does not read source code. We run no servers for it. Error messages in the app's Forge logs can include issue and project keys, and we can read those logs.",
+      link: { href: "/security", label: "Read about security and data" },
     },
     {
       id: "tamper-evidence",
       category: "security",
-      categoryLabel: "Security & Architecture",
-      q: "What happens if someone modifies a Jira ticket after it has been certified?",
-      plainAnswer: "When a Jira ticket transitions to Done, EvidenceLog computes a SHA-256 cryptographic digest of the ticket description, acceptance criteria, linked PR review status, commit SHAs, and QA sign-offs. If someone retroactively modifies the ticket description, deletes comments, or alters fields, EvidenceLog detects the hash mismatch and immediately flags an audit discrepancy alert.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            When a Jira ticket transitions to Done, EvidenceLog computes a SHA-256 cryptographic digest of the ticket description, acceptance criteria, linked PR review status, commit SHAs, and QA sign-offs.
-          </p>
-          <p>
-            If someone retroactively modifies the ticket description, deletes comments, or alters fields, EvidenceLog detects the hash mismatch and immediately flags an audit discrepancy alert. Auditors can also verify this hash independently using our offline CLI verifier.
-          </p>
-        </div>
-      ),
+      categoryLabel: "Security & Data",
+      q: "What happens if someone changes an issue after it is certified?",
+      answer:
+        "The saved snapshot keeps its original SHA-256 hash. The next time the panel or project hub checks the issue, it compares the results and shows drift if the evidence has changed. It does not send an alert. The hash covers the evaluation results, not every word of the issue.",
     },
     {
       id: "data-sovereignty",
       category: "security",
-      categoryLabel: "Security & Architecture",
-      q: "How does Data Residency work for Australian, European, and UK Jira instances?",
-      plainAnswer: "Because EvidenceLog runs on Atlassian Forge, it automatically inherits your designated Jira Cloud data residency region: AWS Sydney (ap-southeast-2) for Australia, AWS Frankfurt and Dublin for the EU, AWS London for the UK, and AWS US East/West for the US. Zero customer data is transferred cross-border, satisfying GDPR, APRA CPS 234, and DORA Chapter V.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Because EvidenceLog runs on Atlassian Forge, it automatically inherits your designated Jira Cloud data residency region:
-          </p>
-          <ul className="list-disc pl-5 space-y-1 text-xs">
-            <li><strong>Australia:</strong> AWS Sydney (<code className="font-mono">ap-southeast-2</code>)</li>
-            <li><strong>European Union:</strong> AWS Frankfurt (<code className="font-mono">eu-central-1</code>) and Dublin (<code className="font-mono">eu-west-1</code>)</li>
-            <li><strong>United Kingdom:</strong> AWS London (<code className="font-mono">eu-west-2</code>)</li>
-            <li><strong>United States:</strong> AWS Northern Virginia / Oregon</li>
-          </ul>
-          <p>
-            Zero data is transferred cross-border, satisfying GDPR, APRA CPS 234, and DORA Chapter V requirements.
-          </p>
-        </div>
-      ),
+      categoryLabel: "Security & Data",
+      q: "Can we keep the data in our region?",
+      answer:
+        "Atlassian lets customers pin Forge storage to certain locations, including Australia, the EU and the UK. Atlassian does not promise that app code always runs in the pinned location, so we do not promise it either.",
+      link: { href: "/security", label: "Read about data residency" },
     },
-
-    // Category 2: Git & Workflow
     {
       id: "branch-protection",
       category: "workflow",
       categoryLabel: "Git & Gatekeeping",
-      q: "Why do I need EvidenceLog if we already have branch protection rules in GitHub/GitLab?",
-      plainAnswer: "GitHub and GitLab enforce pull request reviews in Git, but auditors audit Jira. When an auditor asks for 40 random change samples from the last 12 months, your team has to manually cross-reference Jira tickets, find the PRs, screenshot approval timestamps, verify CI runs, and paste them into spreadsheets. Branch protection also allows admin bypasses that trigger audit findings.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            GitHub and GitLab enforce pull request reviews in Git, but auditors audit Jira. When an auditor asks for 40 random change samples from the last 12 months, your team has to manually cross-reference Jira tickets, find the PRs, screenshot approval timestamps, verify CI runs, and paste them into spreadsheets.
-          </p>
-          <p>
-            Furthermore, branch protection rules have blind spots: repo admins can bypass them for hotfixes, and Git has no record of Jira staging QA sign-offs. EvidenceLog bridges this gap by locking the proof directly inside the Jira ticket at resolution.{" "}
-            <Link
-              href="/guides/why-github-branch-protection-fails-soc2"
-              className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Read our deep dive: Why GitHub branch rules fail audits</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      q: "Why would I need EvidenceLog if we have branch protection in GitHub or GitLab?",
+      answer:
+        "You may not. Branch protection enforces review in Git, and that may be enough for your auditor. EvidenceLog helps when you also want approval, QA sign-off and scan records on the Jira issue. It does not read pull request approvals.",
+      link: { href: "/guides/why-github-branch-protection-fails-soc2", label: "Read what branch protection records" },
     },
     {
       id: "preventive-gatekeeper",
       category: "workflow",
       categoryLabel: "Git & Gatekeeping",
-      q: "How does the Jira Workflow Validator prevent unreviewed code from slipping into production?",
-      plainAnswer: "EvidenceLog installs an automated Workflow Validator on your project transitions (e.g. moving from In Review to Done or Deployed). Before the transition can succeed, EvidenceLog verifies: linked pull request exists, author != approver, CI/CD test suite passed, and staging QA verification is recorded. If any check fails, the transition is blocked instantly.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            EvidenceLog installs an automated Workflow Validator on your project transitions (e.g. moving from <em>In Review</em> to <em>Done</em> or <em>Deployed</em>).
-          </p>
-          <p>
-            Before the transition can succeed, EvidenceLog verifies: (1) Linked pull request exists, (2) Author &ne; Approver, (3) CI/CD test suite passed, and (4) Staging QA verification is recorded. If any check fails, the transition is blocked instantly with a 1-click button for developers to remediate.
-          </p>
-        </div>
-      ),
+      q: "Does the gatekeeper stop unreviewed code reaching production?",
+      answer:
+        "Not directly. A Jira admin can add the validator to a workflow transition. It then blocks the issue from moving to Done until the required checks pass. It does not block merges or deployments, and it does not see who reviewed the pull request.",
+    },
+    {
+      id: "emergency",
+      category: "workflow",
+      categoryLabel: "Git & Gatekeeping",
+      q: "What happens with an emergency fix?",
+      answer:
+        "EvidenceLog flags issues with labels such as hotfix or sev1, but the label does not bypass the gatekeeper. An independent person can post a waiver comment with a reason, which can cover the code, QA and security checks. It cannot waive acceptance criteria or independent approval. The app does not set or track a review deadline.",
     },
     {
       id: "remediation",
       category: "workflow",
       categoryLabel: "Git & Gatekeeping",
-      q: "How does 1-Click Remediation work for developers?",
-      plainAnswer: "When a compliance check fails, engineers don't need to read pages of audit manuals. The EvidenceLog glance renders interactive buttons directly in the Jira ticket (e.g. Apply QA Sign-off Label, Append Acceptance Criteria Template, or Post QA Sign-off Comment). One click resolves the deficiency and unblocks the release.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            When a compliance check fails, engineers don&apos;t need to read pages of audit manuals. The EvidenceLog glance renders interactive buttons directly in the Jira ticket (e.g. <em>Apply QA Sign-off Label</em>, <em>Append Acceptance Criteria Template</em>, or <em>Post QA Sign-off Comment</em>). One click resolves the deficiency and unblocks the release.
-          </p>
-        </div>
-      ),
+      q: "Does the app fix missing evidence for us?",
+      answer:
+        "No. Each open check explains what would meet it, and there are two templates to copy, for acceptance criteria and QA sign-off. Your team has to do the work and record it.",
     },
     {
       id: "git-integrations",
       category: "workflow",
       categoryLabel: "Git & Gatekeeping",
-      q: "Which version control systems and security scanners are supported?",
-      plainAnswer: "Any tool that connects with Jira Software Cloud: GitHub, GitLab, and Bitbucket for PRs, commits, and branch names. For automated security scanning, EvidenceLog detects Snyk, SonarQube, Trivy, Dependabot, and OWASP ZAP traces in development linkages and pipeline status webhooks.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Any tool that connects with Jira Software Cloud: GitHub, GitLab, and Bitbucket for PRs, commits, and branch names.
-          </p>
-          <p>
-            For automated security scanning, EvidenceLog detects Snyk, SonarQube, Trivy, Dependabot, and OWASP ZAP traces in development linkages and pipeline status webhooks.
-          </p>
-        </div>
-      ),
+      q: "Which Git tools and security scanners does it work with?",
+      answer:
+        "It reads the pull request status that Jira shows in its development panel, so it depends on your Git tool's own Jira integration. It recognises results from scanners such as Snyk, SonarQube, Trivy, Dependabot and OWASP ZAP when they are recorded on the issue. It does not connect to those tools or run scans.",
     },
-
-    // Category 3: Compliance Frameworks
     {
       id: "soc2-cc81",
       category: "frameworks",
       categoryLabel: "Compliance Frameworks",
-      q: "Does EvidenceLog satisfy AICPA SOC 2 Type II Criterion CC8.1?",
-      plainAnswer: "Yes. Criterion CC8.1 requires that changes to infrastructure, data, and software are authorized, tested, reviewed, and deployed with segregation of duties. EvidenceLog enforces CC8.1 controls automatically on every resolved ticket and generates auditor-ready sample workpapers.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Yes. Criterion CC8.1 requires that changes to infrastructure, data, and software are authorized, tested, reviewed, and deployed with segregation of duties.
-          </p>
-          <p>
-            EvidenceLog enforces CC8.1 controls automatically on every resolved ticket and generates auditor-ready sample workpapers.{" "}
-            <Link href="/frameworks/soc2-cc81" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Read the Complete SOC 2 CC8.1 Jira Engineering Guide</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      q: "Does EvidenceLog satisfy SOC 2 CC8.1?",
+      answer:
+        "No tool satisfies a criterion by itself. EvidenceLog can record evidence that relates to CC8.1. Your auditor tests your controls and decides what is sufficient.",
+      link: { href: "/frameworks/soc2-cc81", label: "Read the SOC 2 notes" },
     },
     {
       id: "iso-27001",
       category: "frameworks",
       categoryLabel: "Compliance Frameworks",
-      q: "Does EvidenceLog cover ISO/IEC 27001:2022 Control A.8.32 (Change Management)?",
-      plainAnswer: "Yes. Control A.8.32 requires documented change planning, security risk assessment, segregation of duties, pre-deployment testing, and fallback rollback procedures. EvidenceLog inspects rollback strategies in Jira descriptions and provides 1-click fallback injection buttons.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Yes. Control A.8.32 requires documented change planning, security risk assessment, segregation of duties, pre-deployment testing, and fallback rollback procedures.
-          </p>
-          <p>
-            EvidenceLog inspects rollback strategies in Jira descriptions and provides 1-click fallback injection buttons.{" "}
-            <Link href="/frameworks/iso-27001-a832" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Read the ISO 27001:2022 Control A.8.32 Engineering Blueprint</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      q: "Does it cover ISO 27001 A.8.32?",
+      answer:
+        "It can help show that individual changes followed your change procedure. It does not write the procedure, assess the impact of a change or certify you.",
+      link: { href: "/frameworks/iso-27001-a832", label: "Read the ISO 27001 notes" },
     },
     {
       id: "apra-cps-234",
       category: "frameworks",
       categoryLabel: "Compliance Frameworks",
-      q: "Does this satisfy Australian APRA CPS 234 and Essential Eight requirements?",
-      plainAnswer: "Yes. For Australian banks, superannuation trustees, insurers, and fintechs, EvidenceLog directly satisfies APRA CPS 234 Paragraphs 23–27 (change control, authorization, segregation of duties, and audit trails) and Essential Eight application change controls, with 100% in-tenant storage in AWS Sydney (ap-southeast-2).",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Yes. For Australian banks, superannuation trustees, insurers, and fintechs, EvidenceLog directly satisfies APRA CPS 234 Paragraphs 23–27 (change control, authorization, segregation of duties, and audit trails) and Essential Eight application change controls.
-          </p>
-          <p>
-            Because compute and storage stay 100% inside AWS Sydney (ap-southeast-2), it eliminates APRA CPS 231 outsourcing hurdles.{" "}
-            <Link href="/frameworks/apra-cps-234" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Read the Australian APRA CPS 234 Guide</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      q: "Does it satisfy APRA CPS 234 or the Essential Eight?",
+      answer:
+        "No. CPS 234 does not prescribe Jira change controls, and the app does not address the Essential Eight. Its records could support a change control you have defined yourself.",
+      link: { href: "/frameworks/apra-cps-234", label: "Read the CPS 234 notes" },
     },
     {
       id: "dora-compliance",
       category: "frameworks",
       categoryLabel: "Compliance Frameworks",
-      q: "Does EvidenceLog satisfy European DORA (EU 2022/2554) and UK FCA Operational Resilience?",
-      plainAnswer: "Yes. Under DORA Articles 9 and 11 and UK FCA/PRA SS1/21, financial entities and ICT providers must maintain robust ICT change management, pre-deployment testing, and rollback capabilities. EvidenceLog executes within Atlassian's Frankfurt/London cloud with zero third-party ICT subcontractor risk.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Yes. Under DORA Articles 9 and 11 and UK FCA/PRA SS1/21, financial entities and ICT providers must maintain robust ICT change management, pre-deployment testing, and rollback capabilities.
-          </p>
-          <p>
-            EvidenceLog executes within Atlassian&apos;s Frankfurt/London cloud with zero third-party ICT subcontractor risk.{" "}
-            <Link href="/frameworks/dora-compliance" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Read the DORA &amp; UK FCA Resilience Guide</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      q: "Does it satisfy DORA?",
+      answer:
+        "No. It can record some evidence that relates to ICT change management. DORA covers much more than that.",
+      link: { href: "/frameworks/dora-compliance", label: "Read the DORA notes" },
     },
-
-    // Category 4: GRC & Exports
     {
       id: "vanta-drata",
       category: "grc",
-      categoryLabel: "GRC & Auditor Handoff",
-      q: "How does EvidenceLog work with Vanta, Drata, or Secureframe?",
-      plainAnswer: "Vanta and Drata detect whether change management controls failed; EvidenceLog is the tool that ensures they pass. EvidenceLog exports pre-structured JSON and CSV workpaper packets from the Project Audit Hub that plug directly into GRC platforms without manual screenshot gathering.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Vanta and Drata detect whether change management controls failed; EvidenceLog is the tool that ensures they pass.
-          </p>
-          <p>
-            EvidenceLog exports pre-structured JSON and CSV workpaper packets from the Project Audit Hub that plug directly into GRC platforms without manual screenshot gathering.{" "}
-            <Link href="/integrations/vanta-drata" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>Learn about Vanta &amp; Drata continuous sync</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      categoryLabel: "Exports & Auditors",
+      q: "Does it integrate with Vanta, Drata or Secureframe?",
+      answer:
+        "No. It shows JSON in layouts we designed for Vanta and Drata users, which you copy by hand. We have not confirmed that either product imports it. There is no Secureframe format, and we are not a partner of any of these companies.",
+      link: { href: "/integrations/vanta-drata", label: "See sample output" },
     },
     {
       id: "auditor-workpaper",
       category: "grc",
-      categoryLabel: "GRC & Auditor Handoff",
-      q: "What format are the auditor exports (CSV, PDF, JSON)?",
-      plainAnswer: "Auditors receive a standardized CSV workpaper table containing: Issue Key, Release Tag, Commit SHA, Author, Independent Reviewer, CI Test Status, Staging QA Sign-off, and SHA-256 seal. You can also export a 1-click signed PDF verification certificate for executive or board compliance presentations.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Auditors from PwC, EY, Deloitte, KPMG, and boutique CPA firms receive a standardized CSV workpaper table containing: Issue Key, Release Tag, Commit SHA, Author, Independent Reviewer, CI Test Status, Staging QA Sign-off, and SHA-256 seal.
-          </p>
-          <p>
-            You can also export a 1-click signed PDF verification certificate for executive or board compliance presentations.
-          </p>
-        </div>
-      ),
+      categoryLabel: "Exports & Auditors",
+      q: "What can we give our auditor?",
+      answer:
+        "You can copy Markdown, a CSV row or JSON for one issue, and Markdown, CSV or a printable HTML summary for the 25 most recently created issues in a project. There is no file or PDF download. Ask your auditor first whether they will accept it.",
     },
-
-    // Category 5: Billing & Pricing
+    {
+      id: "offline-verifier",
+      category: "grc",
+      categoryLabel: "Exports & Auditors",
+      q: "Can an auditor check the records without Jira?",
+      answer:
+        "Partly. The offline verifier page can recompute the combined hash from the fingerprints in the project CSV. It cannot fully check a single issue yet, because the app does not show the full snapshot JSON. A matching hash shows the data has not changed since it was hashed. It does not prove who created it.",
+      link: { href: "/docs/verifier.html", label: "Open the offline verifier" },
+    },
     {
       id: "pricing-billing",
       category: "billing",
-      categoryLabel: "Billing & Free Tier",
-      q: "How does Atlassian Marketplace billing work? Is there a free tier?",
-      plainAnswer: "Yes, EvidenceLog is free for squads up to 10 users with no credit card required. For larger engineering organizations, paid plans are billed conveniently through your existing monthly or annual Atlassian subscription invoice in your local currency (USD, AUD, EUR, GBP). Every paid tier includes a standard 30-day free trial.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            <strong>Yes, EvidenceLog is free for squads up to 10 users with no credit card required.</strong>
-          </p>
-          <p>
-            For larger engineering organizations, paid plans are billed conveniently through your existing monthly or annual Atlassian subscription invoice in your local currency (USD, AUD, EUR, GBP). There are no separate vendor agreements or credit cards needed. Every paid tier includes a standard 30-day free trial.
-          </p>
-        </div>
-      ),
+      categoryLabel: "Availability & Pricing",
+      q: "What will it cost?",
+      answer:
+        "We plan a free plan for up to 10 users and a per-user price above that, billed through Atlassian. Nothing is on sale yet and prices may change before launch.",
     },
     {
       id: "roi-savings",
       category: "billing",
-      categoryLabel: "Billing & Free Tier",
-      q: "What is the typical time and cost savings during an annual audit?",
-      plainAnswer: "Engineering teams typically spend 3.5 hours per change sample manually locating PRs, capturing approval screenshots, and packaging tickets (amounting to 140+ hours across a 40-sample audit window). EvidenceLog eliminates that manual gathering entirely, saving teams an average of $11,900+ in wasted engineering sprint capacity per audit cycle.",
-      a: (
-        <div className="space-y-2.5 text-sm text-[#5c728e] leading-relaxed">
-          <p>
-            Engineering teams typically spend 3.5 hours per change sample manually locating PRs, capturing approval screenshots, and packaging tickets (amounting to 140+ hours across a 40-sample audit window).
-          </p>
-          <p>
-            EvidenceLog eliminates that manual gathering entirely, saving teams an average of $11,900+ in wasted engineering sprint capacity per audit cycle.{" "}
-            <Link href="/compare/manual-screenshots-vs-evidencelog" className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1">
-              <span>View the complete ROI and cost breakdown</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </p>
-        </div>
-      ),
+      categoryLabel: "Availability & Pricing",
+      q: "How much time will it save us?",
+      answer:
+        "We do not know yet. We have no measured results to share.",
     },
   ];
 
@@ -349,8 +201,8 @@ export default function FAQPage() {
     { key: "security", label: "Security & Data" },
     { key: "workflow", label: "Git & Gatekeeping" },
     { key: "frameworks", label: "Compliance Frameworks" },
-    { key: "grc", label: "GRC & Auditor Handoff" },
-    { key: "billing", label: "Billing & Free Tier" },
+    { key: "grc", label: "Exports & Auditors" },
+    { key: "billing", label: "Availability & Pricing" },
   ];
 
   const filteredFaqs = faqs.filter((faq) => {
@@ -370,7 +222,7 @@ export default function FAQPage() {
       name: f.q,
       acceptedAnswer: {
         "@type": "Answer",
-        text: f.plainAnswer,
+        text: f.answer,
       },
     })),
   };
@@ -401,13 +253,13 @@ export default function FAQPage() {
           <div className="max-w-3xl mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dbf1c3]/70 border border-[#b8e29a] text-[#15803d] font-bold text-xs uppercase tracking-wider mb-4 font-heading">
               <HelpCircle className="h-3.5 w-3.5 text-[#15803d]" />
-              <span>KNOWLEDGE BASE &amp; AUDITOR FAQ</span>
+              <span>FAQ</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#111013] font-heading leading-tight mb-4">
               Frequently asked questions
             </h1>
             <p className="text-base sm:text-lg text-[#5c728e] leading-relaxed">
-              Clear, transparent technical answers for engineering team leads, DevOps managers, CISOs, and compliance auditors.
+              What EvidenceLog for Jira does, and where it stops.
             </p>
           </div>
 
@@ -480,7 +332,15 @@ export default function FAQPage() {
                     </button>
                     {isOpen && (
                       <div className="px-6 pb-6 pt-1 border-t border-slate-100">
-                        {faq.a}
+                        <p className="text-sm leading-relaxed pt-3">{faq.answer}</p>
+                        {faq.link && (
+                          <a
+                            href={faq.link.href}
+                            className="mt-3 inline-block text-sm text-[#15803d] font-semibold hover:underline"
+                          >
+                            {faq.link.label}
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
@@ -494,13 +354,13 @@ export default function FAQPage() {
             <div className="space-y-2 text-center sm:text-left">
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">
                 <Lock className="h-3.5 w-3.5 text-emerald-300" />
-                <span>VENDOR SECURITY QUESTIONNAIRE SUPPORT</span>
+                <span>CONTACT</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
-                Have a custom security assessment or auditor inquiry?
+                Have a question we have not answered?
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-                Our compliance architects are happy to review your Jira workflow, GRC tool mapping, or internal audit requirements directly.
+                Email us. We can explain how the app works. We do not give audit or legal advice.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
@@ -508,16 +368,14 @@ export default function FAQPage() {
                 href="mailto:support@langtago.com"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#dbf1c3] text-[#111013] hover:bg-white font-bold text-xs transition-all shadow-md whitespace-nowrap cursor-pointer"
               >
-                <span>Email Compliance Lead</span>
+                <span>Email Us</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="https://marketplace.atlassian.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white hover:border-slate-500 font-semibold text-xs transition-all whitespace-nowrap"
               >
-                <span>Install Free on Jira</span>
+                <span>Read the Documentation</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>

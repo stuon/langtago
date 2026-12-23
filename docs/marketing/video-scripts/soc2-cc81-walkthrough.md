@@ -1,5 +1,7 @@
 # Video Walkthrough Script: How to Satisfy SOC 2 CC8.1 in Jira Without Manual Screenshots
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Target Audience**: VPs of Engineering, Engineering Managers, Security Officers (CISOs), Compliance Leads.  
 **Format**: High-definition Loom / Screenflow with technical screen walkthrough.  
 **Tone**: Authoritative, developer-first, frictionless, enterprise SaaS standard.  

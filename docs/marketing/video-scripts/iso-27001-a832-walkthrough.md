@@ -1,5 +1,7 @@
 # Video Walkthrough Script: Automate ISO 27001:2022 Control A.8.32 in Jira Cloud
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Target Audience**: CISOs, Engineering Directors, Compliance Leads, Lead ISO Auditors.  
 **Format**: High-definition Loom / Screenflow technical walkthrough.  
 **Tone**: Enterprise security standard, authoritative, direct, zero fluff.  

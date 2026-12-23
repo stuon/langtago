@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "title": "Requirements & Acceptance Criteria (Traceability)",
+      "passed": true,
+      "notes": "Documented change requirements verified in issue description."
+    },
+    {
+      "title": "Code Linkage (Development Artifacts)",
+      "passed": true,
+      "notes": "Merged pull request verified via GitHub."
+    },
+    {
+      "title": "Peer Review & Segregation of Duties",
+      "passed": true,
+      "notes": "Reviewed and transitioned to \"Done\" by Sample Reviewer."
+    },
+    {
+      "title": "QA & Testing Confirmation",
+      "passed": true,
+      "notes": "QA sign-off verified by Sample Tester."
+    },
+    {
+      "title": "Security & Vulnerability Scan (SAST)",
+      "passed": true,
+      "notes": "Security scan attested manually (Snyk); no scanner output attached. Manual security attestation by an independent reviewer (not a scanner account): [Snyk scan passed]."
+    }
+  ],
+  "fingerprint": "8dbf966427b4099a6f01c0a02294fd2c05deae9089a3f31f9091afd9fa27285b",
+  "vanta": {
+    "schemaVersion": "1.0",
+    "source": "EvidenceLog for Jira (Atlassian Forge)",
+    "vantaResourceType": "ChangeManagementTicket",
+    "resourceId": "SAMPLE-1",
+    "metadata": {
+      "ticketKey": "SAMPLE-1",
+      "summary": "Fictional change: rotate signing keys",
+      "project": "SAMPLE",
+      "status": "Done",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "closedAt": "2026-12-02T15:00:00.000Z",
+      "riskLevel": "NORMAL"
+    },
+    "controlEvaluations": [
+      {
+        "controlId": "CHANGE_MANAGEMENT_AUTHORIZATION",
+        "standard": "SOC2_CC8.1",
+        "passed": true,
+        "evidence": {
+          "acceptanceCriteriaPresent": true,
+          "linkedPullRequests": []
+        }
+      },
+      {
+        "controlId": "SEGREGATION_OF_DUTIES",
+        "standard": "SOC2_CC8.1",
+        "passed": true,
+        "evidence": {
+          "creator": "Sample Author",
+          "approver": "Sample Reviewer"
+        }
+      },
+      {
+        "controlId": "PRE_RELEASE_TESTING",
+        "standard": "SOC2_CC8.1",
+        "passed": true,
+        "evidence": {
+          "qaSigner": "Sample Tester",
+          "securityScan": {
+            "passed": true,
+            "notes": "Security scan attested manually (Snyk); no scanner output attached. Manual security attestation by an independent reviewer (not a scanner account): [Snyk scan passed]."
+          }
+        }
+      }
+    ],
+    "cryptographicIntegrity": {
+      "hashAlgorithm": "SHA-256",
+      "fingerprint": "8dbf966427b4099a6f01c0a02294fd2c05deae9089a3f31f9091afd9fa27285b"
+    },
+    "isCompliant": true
+  },
+  "drata": {
+    "framework": "DRATA_CHANGE_CONTROL_V2",
+    "standard": "DRATA_CHANGE_MANAGEMENT_V1",
+    "schemaVersion": "DRATA_CHANGE_MANAGEMENT_V1",
+    "ticketId": "SAMPLE-1",
+    "ticketUrl": "https://atlassian.net/browse/SAMPLE-1",
+    "title": "Fictional change: rotate signing keys",
+    "riskRating": "NORMAL",
+    "timestamp": "2026-12-02T15:00:00.000Z",
+    "verificationChecklist": {
+      "peerReviewed": true,
+      "peerReviewer": "Sample Reviewer",
+      "qaVerified": true,
+      "qaVerifier": "Sample Tester",
+      "traceableToGitPR": true,
+      "securityScanPassed": true
+    },
+    "auditStatus": "APPROVED_READY",
+    "evidenceHash": "8dbf966427b4099a6f01c0a02294fd2c05deae9089a3f31f9091afd9fa27285b"
+  },
+  "csv": "\"SAMPLE-1\",\"Fictional change: rotate signing keys\",\"Sample Author\",\"Sample Reviewer\",\"Sample Tester\",\"AUDIT_READY\",\"5/5\",\"8dbf966427b4099a6f01c0a02294fd2c05deae9089a3f31f9091afd9fa27285b\",\"2026-12-02T15:00:00.000Z\""
+}

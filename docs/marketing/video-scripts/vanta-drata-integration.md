@@ -1,5 +1,7 @@
 # Video Walkthrough Script: Never Fail a Change Management Test in Vanta & Drata Again
 
+> **Do not publish.** This draft contains claims that are untrue or unsupported, such as hours saved, one-click fixes, checks on pull request reviews, or a working Vanta or Drata connection. EvidenceLog has no users yet and is not on the Marketplace. Rewrite it from `evidencelog-jira/MARKETPLACE.md` before any use.
+
 **Target Audience**: Engineering Managers, CISOs, Compliance Officers, DevSecOps Leads.  
 **Format**: Loom / YouTube Demo with high-contrast screen capture & picture-in-picture.  
 **Tone**: Authoritative, fast-paced, developer-friendly, zero fluff.  

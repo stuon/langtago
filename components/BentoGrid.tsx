@@ -19,59 +19,59 @@ export default function BentoGrid({ onOpenAuditModal }: BentoGridProps) {
   const capabilities = [
     {
       icon: ShieldAlert,
-      title: "Block unreviewed code before it hits main",
-      description: "Enforce segregation of duties directly in Jira. If the author tries to self-approve or close a ticket without review, the transition is blocked.",
+      title: "Stop issues reaching Done without evidence",
+      description: "Add the EvidenceLog validator to a Jira workflow transition. If a required check is missing, including approval by someone other than the reporter or assignee, Jira blocks the move to Done.",
       bullets: [
-        "Enforces Author ≠ Approver on every merge",
-        "Zero unreviewed code reaches production",
+        "Needs a Jira admin to add it to the workflow",
+        "Blocks the Jira status, not merges or deployments",
       ],
     },
     {
       icon: UserCheck,
-      title: "Automated PR, QA & Security Verification",
-      description: "Real-time verification of acceptance criteria, git links, independent peer reviews, QA sign-offs, and automated security scans.",
+      title: "Five checks on every issue",
+      description: "Acceptance criteria, a merged pull request linked in Jira, independent approval in Jira, QA sign-off, and a record of a security scan.",
       bullets: [
-        "Auto-detects GitHub, GitLab & Bitbucket links",
-        "Snyk, SonarQube & Trivy scan detection",
+        "Reads merge status from Jira's development panel",
+        "Recognises scan records; does not run scans",
       ],
     },
     {
       icon: Zap,
-      title: "Actionable fixes, not passive error alerts",
-      description: "Fix missing compliance evidence in seconds with in-ticket developer buttons—no compliance manuals or wiki pages required.",
+      title: "Says what is missing",
+      description: "Each open check explains what evidence would meet it. Two templates, for acceptance criteria and QA sign-off, are there to copy and fill in.",
       bullets: [
-        "1-click: Append AC checklist template",
-        "1-click: Apply QA sign-off & verified label",
+        "Acceptance criteria template",
+        "QA sign-off template",
       ],
     },
     {
       icon: LayoutDashboard,
-      title: "5-Second Auditor CSV & PDF Export",
-      description: "Stop compiling messy spreadsheets for audit season. Download complete audit-ready workpapers with timestamps, reviewer handles, and commit SHAs.",
+      title: "Copy evidence as Markdown, CSV or JSON",
+      description: "The project hub builds a table for the 25 most recently created issues, with the approver, QA signer, status, score and fingerprint for each.",
       bullets: [
-        "1-click batch export for entire releases",
-        "Clean CSV format auditors expect",
+        "Covers the latest 25 issues, not a chosen release",
+        "Copied as text; there is no file download",
       ],
     },
     {
       icon: ShieldCheck,
-      title: "Tamper-evident logs auditors can't dispute",
-      description: "Every resolved ticket locks an immutable SHA-256 fingerprint. If someone modifies a ticket retroactively, EvidenceLog flags the tampering immediately.",
+      title: "Tamper-evident snapshots",
+      description: "Certifying an issue saves a SHA-256 hash of its evaluation. If the evidence later changes, the panel or hub shows drift the next time it checks the issue.",
       bullets: [
-        "Cryptographic proof stored in Jira KVS",
-        "Auditors can verify offline on their own laptops",
+        "Stored in Atlassian Forge storage",
+        "A hash shows change; it is not a signature",
       ],
     },
     {
       icon: Share2,
-      title: "Vanta, Drata & Global Framework Ready",
-      description: "Satisfies US SOC 2 (CC8.1), ISO 27001 (A.8.32), European DORA, and Australian APRA CPS 234 change controls out of the box.",
+      title: "Mapped to common frameworks",
+      description: "The checks are our own mapping to change-management themes in SOC 2 and ISO 27001. They can support an audit. They do not make you compliant.",
       bullets: [
-        "Direct payload export for Vanta & Drata GRC",
-        "1-click printable SOC 2 verification certificate",
+        "Copyable JSON for Vanta and Drata",
+        "No sync, API connection or partnership",
       ],
       action: onOpenAuditModal,
-      actionLabel: "Inspect Audit Dossier",
+      actionLabel: "See a Sample Record",
     },
   ];
 
@@ -81,10 +81,10 @@ export default function BentoGrid({ onOpenAuditModal }: BentoGridProps) {
         {/* Contis-inspired Section Heading */}
         <div className="text-center mb-14 max-w-3xl mx-auto">
           <h6 className="text-[#15803d] font-bold text-xs sm:text-sm tracking-widest uppercase mb-2 font-heading">
-            EVIDENCELOG MAKES AUDIT READINESS FAST &amp; EFFORTLESS
+            WHAT IT DOES, AND WHERE IT STOPS
           </h6>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111013] font-heading leading-tight">
-            Experience continuous change compliance sealed in Jira
+            Change evidence, checked and stored in Jira
           </h2>
         </div>
 
@@ -147,15 +147,15 @@ export default function BentoGrid({ onOpenAuditModal }: BentoGridProps) {
           <div className="lg:col-span-3 rounded-2xl bg-[#111013] p-7 text-white flex flex-col justify-between shadow-xl">
             <div className="space-y-4">
               <div className="inline-block rounded-md bg-[#dbf1c3] px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0f5132]">
-                Free Tier
+                Status
               </div>
 
               <h3 className="text-2xl font-bold font-heading text-white leading-snug">
-                Continuous change compliance sealed in Jira.
+                Not on the Marketplace yet
               </h3>
 
               <p className="text-sm text-slate-300 leading-relaxed">
-                Free for squads up to 10 users. Zero external servers, no credit card required.
+                EvidenceLog is built and tested, but you cannot install it from the Marketplace yet. The documentation describes what the current build does.
               </p>
 
               <div className="pt-2 space-y-2.5 text-xs font-medium text-slate-200">
@@ -165,23 +165,21 @@ export default function BentoGrid({ onOpenAuditModal }: BentoGridProps) {
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 shrink-0 text-[#dbf1c3]" />
-                  <span>SOC 2 CC8.1 &amp; ISO 27001</span>
+                  <span>No servers of our own</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 shrink-0 text-[#dbf1c3]" />
-                  <span>Zero network data egress</span>
+                  <span>No outbound network permissions</span>
                 </div>
               </div>
             </div>
 
             <div className="pt-8">
               <a
-                href="https://marketplace.atlassian.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="w-full text-center bg-[#dbf1c3] hover:bg-white text-[#111013] py-3.5 px-4 rounded-xl font-bold text-xs transition-all inline-flex items-center justify-center gap-2 shadow-md cursor-pointer"
               >
-                <span>Install on Marketplace</span>
+                <span>Read the Documentation</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>

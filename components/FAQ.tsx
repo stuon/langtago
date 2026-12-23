@@ -15,107 +15,91 @@ export default function FAQ() {
 
   const homeFaqs: FAQItem[] = [
     {
-      id: "branch-protection",
-      q: "Why do I need this if we already have branch protection in GitHub/GitLab?",
+      id: "availability",
+      q: "Can I install EvidenceLog today?",
       a: (
         <div className="space-y-2">
           <p>
-            GitHub and GitLab enforce pull request reviews in Git, but auditors audit Jira. When your auditor asks for 40 random change samples from the last 12 months, your team has to manually cross-reference Jira tickets, open PRs, screenshot review timestamps, verify CI runs, and paste them into spreadsheets.
+            No. It is not on the Atlassian Marketplace yet. The app is built and tested, and the documentation describes what the current build does.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "branch-protection",
+      q: "Why would I need this if we already have branch protection?",
+      a: (
+        <div className="space-y-2">
+          <p>
+            You may not. Branch protection enforces review in Git, and your auditor may be happy to work from Git records.
           </p>
           <p>
-            EvidenceLog eliminates that entire chore by locking the proof directly inside the Jira ticket at the moment of resolution.{" "}
-            <Link
-              href="/guides/why-github-branch-protection-fails-soc2"
-              className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Read our deep dive on why branch protection fails audits</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
+            EvidenceLog helps when you want the approval, QA sign-off and other change evidence on the Jira issue as well. It does not read pull request approvals from GitHub, GitLab or Bitbucket.{" "}
+            <Link href="/guides/why-github-branch-protection-fails-soc2" className="text-[#15803d] font-semibold hover:underline">
+              Read what branch protection does and does not record
+            </Link>.
           </p>
         </div>
       ),
     },
     {
       id: "data-residency",
-      q: "Does EvidenceLog send or store our code outside Jira?",
+      q: "Does EvidenceLog send our data outside Atlassian?",
       a: (
         <div className="space-y-2">
           <p>
-            No. EvidenceLog is built 100% natively on Atlassian Forge. All compute executes strictly within Atlassian&apos;s isolated microVMs, and all evidence digests are stored directly inside your Atlassian Cloud tenant.
-          </p>
-          <p>
-            We operate zero external servers, zero external databases, and enforce strict zero network data egress.{" "}
-            <Link
-              href="/security"
-              className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Explore our Atlassian Forge security architecture</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
+            No. It runs on Atlassian Forge, has no permission to call outside services, and stores its records in Forge storage and on the Jira issue. We run no servers for it.{" "}
+            <Link href="/security" className="text-[#15803d] font-semibold hover:underline">
+              Read about security and data residency
+            </Link>.
           </p>
         </div>
       ),
     },
     {
       id: "preventive-gatekeeper",
-      q: "How does EvidenceLog prevent unreviewed code from slipping into production?",
+      q: "Does it stop unreviewed code reaching production?",
       a: (
         <div className="space-y-2">
           <p>
-            EvidenceLog registers an automated Jira Workflow Validator on your project transitions (e.g. into <em>In Review</em>, <em>Ready for Release</em>, or <em>Done</em>). If someone forgot an independent peer review (Author == Reviewer), QA sign-off, or tests failed, the transition is blocked instantly with a 1-click button to remediate.
-          </p>
-          <p>
-            <Link
-              href="/compare/manual-screenshots-vs-evidencelog"
-              className="text-[#15803d] font-semibold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Compare manual screenshots vs. automated Jira gatekeeping</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
+            Not directly. A Jira admin can add the EvidenceLog validator to a workflow transition. It then blocks the Jira issue from moving to Done until the required checks pass. It does not block merges or deployments.
           </p>
         </div>
       ),
     },
     {
       id: "regional-frameworks",
-      q: "Which compliance frameworks are supported? Does this cover SOC 2, ISO 27001, APRA & DORA?",
+      q: "Does it make us compliant with SOC 2, ISO 27001, APRA CPS 234 or DORA?",
       a: (
         <div className="space-y-2">
           <p>
-            Yes. The technical engineering controls required by auditors worldwide are identical across regions: (1) segregation of duties (Author &ne; Approver), (2) non-production test verification, and (3) tamper-evident change logs.
+            No software does. EvidenceLog helps you collect some change-management evidence. The mappings are our own, and your auditor decides what is sufficient.
           </p>
           <p>
-            EvidenceLog satisfies them with the exact same automated Jira checks across{" "}
+            Read our notes on{" "}
             <Link href="/frameworks/soc2-cc81" className="text-[#15803d] font-semibold hover:underline">
-              US SOC 2 (CC8.1)
-            </Link>
-            ,{" "}
+              SOC 2
+            </Link>,{" "}
             <Link href="/frameworks/iso-27001-a832" className="text-[#15803d] font-semibold hover:underline">
-              ISO 27001 (A.8.32)
-            </Link>
-            ,{" "}
+              ISO 27001
+            </Link>,{" "}
             <Link href="/frameworks/apra-cps-234" className="text-[#15803d] font-semibold hover:underline">
-              Australian APRA CPS 234
-            </Link>
-            , and{" "}
+              APRA CPS 234
+            </Link> and{" "}
             <Link href="/frameworks/dora-compliance" className="text-[#15803d] font-semibold hover:underline">
-              European DORA &amp; UK FCA
-            </Link>
-            .
+              DORA
+            </Link>.
           </p>
         </div>
       ),
     },
     {
       id: "pricing-billing",
-      q: "How does Atlassian Marketplace billing work? Is there a free tier?",
+      q: "What will it cost?",
       a: (
         <div className="space-y-2">
           <p>
-            <strong>EvidenceLog is free for squads up to 10 users, with no credit card required.</strong>
-          </p>
-          <p>
-            For larger teams, paid plans are billed conveniently through your existing monthly or annual Atlassian subscription invoice in your local currency. There are no separate vendor agreements or credit cards needed.
+            We plan a free plan for up to 10 users and a per-user price above that, billed through Atlassian. Nothing is on sale yet and prices may change before launch.
           </p>
         </div>
       ),
@@ -135,11 +119,11 @@ export default function FAQ() {
             Frequently asked questions
           </h2>
           <p className="text-sm sm:text-base text-[#5c728e] mt-3 max-w-xl mx-auto">
-            Essential answers for engineering leaders and compliance teams.
+            Short answers for engineering and compliance teams.
           </p>
         </div>
 
-        {/* Top 5 FAQ Accordions */}
+        {/* FAQ Accordions */}
         <div className="space-y-4">
           {homeFaqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
@@ -181,7 +165,7 @@ export default function FAQ() {
             href="/faq"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200 text-[#111013] hover:border-[#111013] font-bold text-xs transition-all shadow-xs group"
           >
-            <span>View All 15+ Questions &amp; Technical Auditor FAQs</span>
+            <span>View All Questions</span>
             <ArrowRight className="h-4 w-4 text-[#15803d] group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>

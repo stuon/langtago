@@ -30,14 +30,12 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
       {/* Contis-inspired Top Announcement Bar */}
       <div className="w-full bg-[#111013] text-white text-xs py-2 px-4 text-center font-medium border-b border-white/5">
         <p className="flex items-center justify-center gap-1.5 flex-wrap">
-          <span>EvidenceLog for Jira Cloud: Continuous SOC 2 &amp; Change Compliance.</span>
+          <span>EvidenceLog for Jira Cloud is not on the Atlassian Marketplace yet.</span>
           <a
-            href="https://marketplace.atlassian.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/docs"
             className="text-[#dbf1c3] font-semibold hover:underline inline-flex items-center gap-1"
           >
-            <span>Install Free on Marketplace</span>
+            <span>Read the documentation</span>
             <ArrowRight className="h-3 w-3" />
           </a>
         </p>
@@ -113,7 +111,7 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[#111013]">Engineering Guides</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Technical blueprints for DevOps &amp; compliance</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">How change-management evidence works in Jira</div>
                       </div>
                     </Link>
 
@@ -126,8 +124,8 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                         <RefreshCw className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#111013]">Vanta &amp; Drata Sync</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Zero-screenshot continuous GRC automation</div>
+                        <div className="text-xs font-bold text-[#111013]">Vanta &amp; Drata Exports</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Copyable JSON, not a sync or a partnership</div>
                       </div>
                     </Link>
 
@@ -141,7 +139,7 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[#111013]">SOC 2 CC8.1 Guide</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">US &amp; Global SaaS change control automation</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">How the five checks relate to CC8.1</div>
                       </div>
                     </Link>
 
@@ -155,7 +153,7 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[#111013]">ISO 27001 A.8.32 Guide</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">International Annex A change &amp; rollback controls</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">How the five checks relate to A.8.32</div>
                       </div>
                     </Link>
 
@@ -168,8 +166,8 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                         <Landmark className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#111013]">APRA CPS 234 &amp; Essential Eight</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Australia &amp; APAC financial services compliance</div>
+                        <div className="text-xs font-bold text-[#111013]">APRA CPS 234 Notes</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">What the app covers and what it does not</div>
                       </div>
                     </Link>
 
@@ -182,8 +180,8 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                         <Globe2 className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#111013]">DORA &amp; UK FCA Resilience</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">EU (2022/2554) &amp; UK operational resilience</div>
+                        <div className="text-xs font-bold text-[#111013]">DORA Change Management Notes</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">What the app covers and what it does not</div>
                       </div>
                     </Link>
 
@@ -196,8 +194,8 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                         <GitCompare className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#111013]">Manual vs. Automated</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Screenshot tax vs. 1-click proof comparison</div>
+                        <div className="text-xs font-bold text-[#111013]">Screenshots vs. EvidenceLog</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">What changes, and what stays manual</div>
                       </div>
                     </Link>
 
@@ -210,8 +208,8 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                         <Shield className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#111013]">Enterprise Security</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Zero data egress &amp; Forge architecture</div>
+                        <div className="text-xs font-bold text-[#111013]">Security</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Where the app runs and stores data</div>
                       </div>
                     </Link>
 
@@ -225,7 +223,7 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[#111013]">Product Documentation Hub</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Full feature manuals, gatekeeper rules &amp; support guide</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Checks, gatekeeper rules and exports</div>
                       </div>
                     </Link>
 
@@ -238,8 +236,8 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
                         <HelpCircle className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#111013]">Auditor FAQ Hub</div>
-                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Answers to common security &amp; audit questions</div>
+                        <div className="text-xs font-bold text-[#111013]">FAQ</div>
+                        <div className="text-[11px] text-[#5c728e] font-normal leading-snug">Answers to common questions</div>
                       </div>
                     </Link>
                   </div>
@@ -251,12 +249,10 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a
-              href="https://marketplace.atlassian.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/docs"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#111013] text-white hover:bg-[#15803d] font-semibold text-xs transition-all shadow-xs cursor-pointer whitespace-nowrap"
             >
-              <span>Install Free on Jira</span>
+              <span>Read the Docs</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -310,7 +306,7 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-[#111013] font-semibold"
             >
-              Vanta &amp; Drata GRC Sync
+              Vanta &amp; Drata Exports
             </Link>
             <Link
               href="/frameworks/soc2-cc81"
@@ -338,7 +334,7 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
               onClick={() => setMobileMenuOpen(false)}
               className="block py-2 text-[#111013] font-semibold"
             >
-              DORA &amp; UK FCA (Europe &amp; UK)
+              DORA (Europe)
             </Link>
             <Link
               href="/compare/manual-screenshots-vs-evidencelog"
@@ -370,12 +366,10 @@ export default function Navbar({ isProductPage = true }: NavbarProps) {
             </Link>
             <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
               <a
-                href="https://marketplace.atlassian.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#111013] text-white hover:bg-[#15803d] font-semibold text-xs cursor-pointer"
               >
-                <span>Install Free on Jira</span>
+                <span>Read the Docs</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>

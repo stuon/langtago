@@ -15,29 +15,29 @@ export default function HowItWorks({ onOpenAuditModal }: HowItWorksProps) {
     {
       id: 1,
       title: "Write code and review PRs normally",
-      desc: "Engineers open pull requests, run CI tests, and approve code inside GitHub, GitLab, or Bitbucket as usual. Zero forms, zero compliance checklists, and zero disruption to daily engineering velocity.",
-      badge: "Stage 01: Ship Code",
-      detail: "PR #42 • Author: @alex.r • Reviewer: @sarah.c • CI: 48/48 Passing",
+      desc: "Engineers open, review and merge pull requests in GitHub, GitLab or Bitbucket as usual, with the Jira issue key in the branch name or title. EvidenceLog reads the merge status that Jira shows. It does not read who approved the pull request, so approval also has to be recorded in Jira.",
+      badge: "Step 1",
+      detail: "Merge status is read from Jira",
       screenshot: "/images/jira_demo9_ticket_full_tight.png",
-      caption: "Real Jira Ticket with GitHub PR Linkage & EvidenceLog Action Toolbar",
+      caption: "Demo issue, earlier build: checks still open",
     },
     {
       id: 2,
-      title: "Move Jira ticket to Done — EvidenceLog locks the proof",
-      desc: "When an issue moves to Done or Deployed, EvidenceLog automatically validates that an independent peer reviewed the code (Author ≠ Approver), tests passed, and acceptance criteria exist. If someone forgot a peer review, Jira blocks the release and provides a 1-click button to fix it.",
-      badge: "Stage 02: In-Situ Check",
-      detail: "[PASS] Segregation of Duties: Verified • [PASS] QA Sign-off: Verified • Status: Release Approved",
+      title: "Check the issue before it moves to Done",
+      desc: "The issue panel shows which of the five checks are met. If a Jira admin adds the EvidenceLog validator to a workflow transition, Jira stops the issue from moving to Done until the required checks pass, and says what is missing. It blocks the Jira status change only, not a merge or a deployment.",
+      badge: "Step 2",
+      detail: "Five checks per issue",
       screenshot: "/images/jira_compliance_checklist_tight.png",
-      caption: "Real EvidenceLog In-Situ Verification Checklist & Stage Progress Tracker",
+      caption: "Demo issue, earlier build: the checklist",
     },
     {
       id: 3,
-      title: "Export a signed audit pack in 5 seconds",
-      desc: "When audit season arrives, stop spending 40+ engineering hours digging up old pull requests and capturing screenshots. Export a pre-formatted CSV or signed PDF audit certificate for your auditor in one click.",
-      badge: "Stage 03: 1-Click Audit Pack",
-      detail: "Audit-Pack-2026.csv (42 issues verified • SHA-256 tamper-evident digest)",
+      title: "Certify the issue and copy the evidence out",
+      desc: "When all required checks pass, a named person clicks Certify & Save Snapshot. EvidenceLog stores the record with a SHA-256 hash. You can copy it as Markdown, CSV or JSON. Your auditor decides whether it is sufficient evidence.",
+      badge: "Step 3",
+      detail: "Markdown, CSV and JSON",
       screenshot: "/images/jira_quick_remediation_tight.png",
-      caption: "Real 1-Click Remediation & Tamper-Evident SHA-256 Verification in KVS",
+      caption: "Demo issue, earlier build: fingerprint row",
     },
   ];
 
@@ -52,10 +52,10 @@ export default function HowItWorks({ onOpenAuditModal }: HowItWorksProps) {
             HOW IT WORKS
           </h6>
           <h2 className="text-3xl sm:text-5xl font-bold text-[#111013] font-heading leading-tight">
-            Zero forms. Zero audit fire drills. 3 steps.
+            From pull request to saved evidence in three steps
           </h2>
           <p className="text-sm sm:text-base text-[#5c728e] mt-3">
-            Your team keeps shipping code in GitHub, GitLab, or Bitbucket. EvidenceLog handles the audit trail automatically.
+            Your team keeps working in GitHub, GitLab or Bitbucket. The evidence is checked and stored in Jira.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function HowItWorks({ onOpenAuditModal }: HowItWorksProps) {
                   </span>
                 </div>
                 <span className="text-[10px] font-bold text-[#15803d] bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5">
-                  Jira Cloud Native
+                  Demo site
                 </span>
               </div>
 
@@ -139,7 +139,7 @@ export default function HowItWorks({ onOpenAuditModal }: HowItWorksProps) {
                               }}
                               className="text-xs font-bold text-[#15803d] hover:underline inline-flex items-center gap-1.5 cursor-pointer"
                             >
-                              <span>Inspect Sample Audit Report</span>
+                              <span>See a Sample Evidence Record</span>
                               <ArrowRight className="h-3 w-3" />
                             </button>
                           </div>

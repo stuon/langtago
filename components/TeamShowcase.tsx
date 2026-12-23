@@ -80,9 +80,7 @@ export default function TeamShowcase({ onOpenAuditModal }: TeamShowcaseProps) {
 
             <div className="pt-2">
               <a
-                href="https://marketplace.atlassian.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#111013] text-white hover:bg-[#15803d] font-semibold text-xs transition-all shadow-xs cursor-pointer"
               >
                 <span>Install on Atlassian Marketplace</span>

@@ -21,22 +21,20 @@ export default function Hero({ onOpenAuditModal }: HeroProps) {
             </div>
 
             <h1 className="text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-[#111013] leading-[1.12] mb-5 font-heading">
-              Stop taking manual screenshots of pull requests for your auditor
+              Keep change-management evidence on the Jira issue
             </h1>
 
             <p className="text-base sm:text-lg text-[#5c728e] leading-relaxed font-normal mb-8 max-w-xl">
-              EvidenceLog automatically snapshots peer review approvals, test runs, and commit SHAs directly inside Jira when issues move to Done. Tamper-evident proof for SOC 2 CC8.1, ISO 27001, and APRA CPS 234—with zero spreadsheet tax.
+              EvidenceLog checks each Jira issue for five things: acceptance criteria, a linked merged pull request, independent approval in Jira, QA sign-off, and a security scan record. When the checks pass, you can save a hashed snapshot and copy it out for your auditor. The app is built and tested, but it is not on the Atlassian Marketplace yet.
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <a
-                href="https://marketplace.atlassian.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111013] text-white hover:bg-[#15803d] font-semibold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
               >
-                <span>Install Free on Marketplace</span>
+                <span>Read the Documentation</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
@@ -46,12 +44,12 @@ export default function Hero({ onOpenAuditModal }: HeroProps) {
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-[#111013] border border-slate-300 hover:border-[#111013] font-semibold text-sm transition-all shadow-xs cursor-pointer"
               >
                 <FileCheck className="h-4 w-4 text-[#15803d]" />
-                <span>Inspect Sample SOC 2 Report</span>
+                <span>See a Sample Evidence Record</span>
               </button>
             </div>
           </div>
 
-          {/* Right Column: Clean Live Jira Ticket Card — Above the Fold */}
+          {/* Right Column: screenshot of an earlier build on a demo issue */}
           <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center">
             <div
               onClick={onOpenAuditModal}
@@ -63,23 +61,26 @@ export default function Hero({ onOpenAuditModal }: HeroProps) {
                   <span className="font-bold text-[#111013] font-mono">DEMO-9</span>
                   <span className="text-slate-300">&bull;</span>
                   <span className="text-slate-700 font-medium truncate max-w-[220px]">
-                    Deploy Payment Microservice v2
+                    Demo issue
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-emerald-50 text-[#15803d] text-[10px] font-bold border border-emerald-200 font-mono">
-                  5/5 Certified in KVS
+                <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200 font-mono">
+                  2 of 5 checks met
                 </span>
               </div>
 
-              {/* The Genuine Jira Screenshot (Certified & Sealed State) */}
+              {/* Demo-site screenshot. Three of the five checks are still open in this image. */}
               <Image
                 src="/images/jira_demo9_ticket_full_tight.png"
-                alt="EvidenceLog for Jira - Real Live Product Interface on DEMO-9 with Certified Evidence Snapshot"
+                alt="EvidenceLog panel from an earlier build on demo issue DEMO-9, with two checks verified and three needing action"
                 width={515}
                 height={510}
                 priority
                 className="w-full h-auto object-contain rounded-lg"
               />
+              <p className="mt-3 text-[11px] text-[#5c728e] leading-relaxed">
+                Screenshot of an earlier build on our own demo Jira site. Some buttons and control labels have changed since.
+              </p>
             </div>
           </div>
         </div>

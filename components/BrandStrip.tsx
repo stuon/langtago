@@ -5,12 +5,12 @@ import { ShieldCheck, ArrowUpRight } from "lucide-react";
 
 export default function BrandStrip() {
   const tools = [
-    { name: "Atlassian Jira", note: "Native Forge App", highlight: true },
-    { name: "GitHub", note: "Actions & PR Checks" },
-    { name: "GitLab", note: "Merge Requests & CI" },
-    { name: "Bitbucket", note: "Pipelines & Approvals" },
-    { name: "Vanta", note: "Instant GRC Sync", href: "/integrations/vanta-drata" },
-    { name: "Drata", note: "Automated Evidence", href: "/integrations/vanta-drata" },
+    { name: "Atlassian Jira", note: "Built on Forge", highlight: true },
+    { name: "GitHub", note: "Linked pull requests" },
+    { name: "GitLab", note: "Linked merge requests" },
+    { name: "Bitbucket", note: "Linked pull requests" },
+    { name: "Vanta", note: "Copyable JSON export", href: "/integrations/vanta-drata" },
+    { name: "Drata", note: "Copyable JSON export", href: "/integrations/vanta-drata" },
   ];
 
   return (
@@ -18,8 +18,11 @@ export default function BrandStrip() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h6 className="text-base sm:text-lg font-bold text-[#111013] font-heading">
-            Built natively for <span className="text-[#15803d]">Atlassian Jira Cloud</span> &amp; your modern developer stack
+            Built for <span className="text-[#15803d]">Atlassian Jira Cloud</span>
           </h6>
+          <p className="text-xs text-[#5c728e] mt-2 max-w-2xl mx-auto">
+            Pull request status comes from Jira&apos;s own development panel. We are not a partner of, or endorsed by, any company named here.
+          </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">

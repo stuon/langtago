@@ -7,11 +7,11 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || "G-3PVMVZ03ZQ";
 export const metadata: Metadata = {
   metadataBase: new URL("https://langtago.com"),
   title: {
-    default: "EvidenceLog for Jira — Continuous SOC 2 & Change Compliance | Langtago",
+    default: "EvidenceLog for Jira: change-management evidence | Langtago",
     template: "%s | Langtago",
   },
   description:
-    "Automate SOC 2, ISO 27001, and HIPAA change management evidence directly inside Jira Cloud. 100% Atlassian Forge native with zero external data retention.",
+    "EvidenceLog checks Jira issues for change-management evidence and saves hashed records. Built on Atlassian Forge. Not on the Atlassian Marketplace yet.",
   keywords: [
     "EvidenceLog",
     "Jira Cloud",
@@ -42,15 +42,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://langtago.com",
     siteName: "Langtago — EvidenceLog for Jira",
-    title: "EvidenceLog for Jira — Continuous SOC 2 Evidence Inside Jira",
+    title: "EvidenceLog for Jira: change-management evidence",
     description:
-      "Eliminate manual screenshotting for auditors. Automatically seal cryptographic change evidence directly inside Jira Cloud tickets via Atlassian Forge.",
+      "Five evidence checks on each Jira issue, and hashed snapshots you can copy out for your auditor.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EvidenceLog for Jira | Continuous SOC 2 Change Management",
+    title: "EvidenceLog for Jira",
     description:
-      "Automated compliance evidence for engineering teams on Atlassian Jira Cloud.",
+      "Change-management evidence, checked and stored in Jira Cloud.",
   },
 };
 
